@@ -1,0 +1,29 @@
+{
+ "title": "Bakery sales dashboard as a single HTML page (local stand-in)",
+ "out": "docs/transcript.md",
+ "steps": [
+  {
+   "heading": "A tiny first page"
+  },
+  {
+   "say": "Make a single HTML file with one big green circle in the middle. Put the whole file in one html code block."
+  },
+  {
+   "say": "Swap the circle for a card that says 'Fresh from the oven' on a cream background, still one html code block."
+  },
+  {
+   "heading": "Dashboard from my numbers"
+  },
+  {
+   "say": "Here is three months of sales:\nmonth,store,item,units,revenue\nMar,Elm,sourdough,310,2170\nMar,Elm,croissant,520,1820\nMar,Harbor,sourdough,190,1330\nMar,Harbor,croissant,610,2135\nApr,Elm,sourdough,280,1960\nApr,Elm,croissant,560,1960\nApr,Harbor,sourdough,240,1680\nApr,Harbor,croissant,700,2450\nMay,Elm,sourdough,300,2100\nMay,Elm,croissant,500,1750\nMay,Harbor,sourdough,260,1820\nMay,Harbor,croissant,740,2590\nBuild one self-contained HTML page (inline JavaScript, no libraries) with: total revenue, best store, a bar per month for revenue, and a table of the rows. One html code block."
+  },
+  {
+   "heading": "Polishing"
+  },
+  {
+   "say": "Add a drop-down to show only one store or both, and a button that switches between a light and a dark look. Keep everything in one html code block."
+  }
+ ],
+ "note": "A local chat app on my own Ollama model stands in for the vendor product named in the title. Every prompt, name and dataset here is mine and fictional; the vendor connectors, schedules and live web search are not reproduced, so this is a partial run.",
+ "artifacts": true
+}

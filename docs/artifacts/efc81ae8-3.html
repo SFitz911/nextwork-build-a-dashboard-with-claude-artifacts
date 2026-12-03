@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid black;
+        }
+        .bar {
+            height: 20px;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+        .best-store {
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sales Data</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Month</th>
+                <th>Store</th>
+                <th>Item</th>
+                <th>Units</th>
+                <th>Revenue</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Mar</td>
+                <td>Elm</td>
+                <td>sourdough</td>
+                <td>310</td>
+                <td>2170</td>
+            </tr>
+            <tr>
+                <td>Mar</td>
+                <td>Elm</td>
+                <td>croissant</td>
+                <td>520</td>
+                <td>1820</td>
+            </tr>
+            <tr>
+                <td>Mar</td>
+                <td>Harbor</td>
+                <td>sourdough</td>
+                <td>190</td>
+                <td>1330</td>
+            </tr>
+            <tr>
+                <td>Mar</td>
+                <td>Harbor</td>
+                <td>croissant</td>
+                <td>610</td>
+                <td>2135</td>
+            </tr>
+            <tr>
+                <td>Apr</td>
+                <td>Elm</td>
+                <td>sourdough</td>
+                <td>280</td>
+                <td>1960</td>
+            </tr>
+            <tr>
+                <td>Apr</td>
+                <td>Elm</td>
+                <td>croissant</td>
+                <td>560</td>
+                <td>1960</td>
+            </tr>
+            <tr>
+                <td>Apr</td>
+                <td>Harbor</td>
+                <td>sourdough</td>
+                <td>240</td>
+                <td>1680</td>
+            </tr>
+            <tr>
+                <td>Apr</td>
+                <td>Harbor</td>
+                <td>croissant</td>
+                <td>700</td>
+                <td>2450</td>
+            </tr>
+            <tr>
+                <td>May</td>
+                <td>Elm</td>
+                <td>sourdough</td>
+                <td>300</td>
+                <td>2100</td>
+            </tr>
+            <tr>
+                <td>May</td>
+                <td>Elm</td>
+                <td>croissant</td>
+                <td>500</td>
+                <td>1750</td>
+            </tr>
+            <tr>
+                <td>May</td>
+                <td>Harbor</td>
+                <td>sourdough</td>
+                <td>260</td>
+                <td>1820</td>
+            </tr>
+            <tr>
+                <td>May</td>
+                <td>Harbor</td>
+                <td>croissant</td>
+                <td>740</td>
+                <td>2590</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div>
+        <h2>Total Revenue: $10,095</h2>
+        <h2>Best Store: Elm</h2>
+    </div>
+
+    <div id="chart"></div>
+
+    <script>
+        const data = [
+            { month: 'Mar', Elm: 2170, Harbor: 1330 },
+            { month: 'Apr', Elm: 1960, Harbor: 1680 },
+            { month: 'May', Elm: 2100, Harbor: 1820 }
+        ];
+
+        const totalRevenue = data.reduce((sum, { Elm, Harbor }) => sum + Elm + Harbor, 0);
+        const bestStore = Object.keys(data.reduce((best, { Elm, Harbor }) => Elm > Harbor ? best : { Elm, Harbor }, { Elm: 0, Harbor: 0 }).reduce((best, { Elm, Harbor }, store) => Elm > Harbor ? store : best, 'Elm'));
+
+        const chartData = data.map(({ Elm, Harbor, ...rest }) => ({
+            month: rest.month,
+            Elm: Elm,
+            Harbor: Harbor
+        }));
+
+        const chart = new Chart(document.getElementById('chart'), {
+            type: 'bar',
+            data: {
+                labels: chartData.map(({ month }) => month),
+                datasets: [
+                    { label: 'Elm', data: chartData.map(({ Elm }) => Elm), backgroundColor: 'rgba(75, 192, 192, 0.2)', borderColor: 'rgba(75, 192, 192, 1)', borderWidth: 1 },
+                    { label: 'Harbor', data: chartData.map(({ Harbor }) => Harbor), backgroundColor: 'rgba(153, 102, 255, 0.2)', borderColor: 'rgba(153, 102, 255, 1)', borderWidth: 1 }
+                ]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        document.querySelector('h2').textContent = `Total Revenue: $${totalRevenue}`;
+        document.querySelector('h2').setAttribute('style', `background-color: ${bestStore === 'Elm' ? 'green' : 'white'}`);
+    </script>
+</body>
+</html>

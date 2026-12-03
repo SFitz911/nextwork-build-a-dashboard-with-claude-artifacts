@@ -1,0 +1,4 @@
+efc81ae8-1.html: errors=0 svg=0 canvas=0 drawn=0 tables=0 rows=0 selects=0 buttons=0 text=""
+efc81ae8-2.html: errors=0 svg=0 canvas=0 drawn=0 tables=0 rows=0 selects=0 buttons=0 text="Fresh from the oven"
+efc81ae8-3.html: errors=1 [data.reduce(...).reduce is not a function] svg=0 canvas=0 drawn=0 tables=1 rows=13 selects=0 buttons=0 text="Sales Data Month Store Item Units Revenue Mar Elm sourdough 310 2170 Mar Elm croissant 520 1820 Mar Harbor sourdough 190 1330 Mar Harbor cro"
+efc81ae8-4.html: errors=1 [Invalid left-hand side in assignment] svg=0 canvas=0 drawn=0 tables=1 rows=13 selects=0 buttons=0 text="Sales Data Month Store Item Units Revenue Mar Elm sourdough 310 2170 Mar Elm croissant 520 1820 Mar Harbor sourdough 190 1330 Mar Harbor cro"
